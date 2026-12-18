@@ -21,6 +21,8 @@ svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:no
 .fade{opacity:.12}
 .star{opacity:0;transition:opacity .3s;pointer-events:none}
 .stars .star{opacity:1}
+@media (prefers-reduced-motion:no-preference){.stars .spin{transform-box:fill-box;transform-origin:center;animation:glow 1.8s ease-in-out infinite}}
+@keyframes glow{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
 .kt{font:600 10px 'Jost',sans-serif;letter-spacing:.2em;fill:#1F1F1F}
 .kl{font:500 12px 'Jost',sans-serif;fill:#1F1F1F}
 .title{transition:fill .3s;font:600 22px 'Jost',sans-serif;letter-spacing:.34em;fill:#1F1F1F}
@@ -42,7 +44,7 @@ svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:no
 .tr{display:flex;flex-wrap:wrap;gap:8px}
 .tr button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;border:1px solid #1F1F1F;border-radius:999px;padding:6px 12px}
 .tr i{width:18px;height:5px;border-radius:3px;display:inline-block}
-.su{margin-top:12px;font-size:13.5px;line-height:1.5;padding:10px 12px;background:#EDE3EF;color:#4B2257}
+.su{margin-top:12px;font-size:13.5px;line-height:1.5;padding:10px 12px;background:#FFE9A6;color:#3D2E00}
 .notes{margin-top:26px;border-top:1px solid #1F1F1F;padding-top:16px}
 .notes h3{font-size:11px;font-weight:600;letter-spacing:.24em;margin:0 0 12px}
 .notes p{font-size:14px;line-height:1.55;margin:0 0 12px;color:#333}
@@ -152,7 +154,7 @@ else arcs(g,s.x,s.y,6,cols,3.5);
 let tx=s.x,ty=s.y,an='start',bl='central',cls='lbl';const o=s.big?0:inter?16:ends[k]?18:12;
 if(s.big){ty=s.y-28;an='middle';cls='lbl big'}else if(s.lp==='r'){tx+=o}else if(s.lp==='l'){tx-=o;an='end'}else if(s.lp==='t'){ty-=o+3;an='middle';bl='auto'}else if(s.lp==='b'){ty+=o+9;an='middle'}else if(s.lp==='br'){tx+=8;ty+=o+9}else if(s.lp==='tr'){tx+=10;ty-=o}
 const t=mk('text',{class:cls,x:tx,y:ty,'text-anchor':an,'dominant-baseline':bl});t.textContent=s.big?'PATIENT':(s.sl||s.n);g.appendChild(t);
-if(STARS.includes(k)){const sx=s.lp==='l'||s.lp==='b'?s.x+13:s.x-13;const st=mk('text',{class:'star',x:sx,y:s.y-12,'text-anchor':'middle','dominant-baseline':'central',style:'font:700 13px sans-serif;fill:#7A3E8E'});st.textContent='✦';g.appendChild(st)}
+if(STARS.includes(k)){const sx=s.lp==='l'||s.lp==='b'?s.x+14:s.x-14;const st=mk('g',{class:'star'});const sg2=mk('g',{class:'spin'});sg2.appendChild(mk('circle',{cx:sx,cy:s.y-13,r:13,fill:'#FFC21A',opacity:.35}));sg2.appendChild(mk('circle',{cx:sx,cy:s.y-13,r:8.5,fill:'#FFC21A',stroke:'#1F1F1F','stroke-width':1.3}));const sx2=mk('text',{x:sx,y:s.y-12.5,'text-anchor':'middle','dominant-baseline':'central',style:'font:700 11px sans-serif;fill:#1F1F1F'});sx2.textContent='✦';sg2.appendChild(sx2);st.appendChild(sg2);g.appendChild(st)}
 g.addEventListener('click',()=>pickStation(k));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickStation(k)}});
 stg.appendChild(g);stEls[k]=g}
 const keyg=document.getElementById('keyg');const KX=56,KY=1012;
@@ -162,9 +164,9 @@ const keys={};let ky=KY+44;
 for(const k in L){const g=mk('g',{class:'key',tabindex:0,role:'button','aria-label':'Ride the '+L[k].name+' line'});g.appendChild(mk('rect',{class:'hl',x:KX+6,y:ky-11,width:178,height:22,fill:'transparent'}));
 g.appendChild(mk('line',{x1:KX+14,y1:ky,x2:KX+46,y2:ky,stroke:L[k].c,'stroke-width':6,'stroke-linecap':'round'}));const t=mk('text',{class:'kl',x:KX+58,y:ky,'dominant-baseline':'central'});t.textContent=L[k].name;g.appendChild(t);
 g.addEventListener('click',()=>pickLine(k));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickLine(k)}});keyg.appendChild(g);keys[k]=g;ky+=22}
-const sg=mk('g',{class:'key',tabindex:0,role:'button','aria-label':'Show where startups build'});sg.appendChild(mk('rect',{class:'hl',x:KX+6,y:ky-11,width:178,height:22,fill:'transparent'}));const s1=mk('text',{x:KX+30,y:ky,'text-anchor':'middle','dominant-baseline':'central',style:'font:700 14px sans-serif;fill:#7A3E8E'});s1.textContent='✦';sg.appendChild(s1);const s2=mk('text',{class:'kl',x:KX+58,y:ky,'dominant-baseline':'central'});s2.textContent='Where startups build';sg.appendChild(s2);keyg.appendChild(sg);
+const sg=mk('g',{class:'key',tabindex:0,role:'button','aria-label':'Show where startups build'});sg.appendChild(mk('rect',{class:'hl',x:KX+6,y:ky-11,width:178,height:22,fill:'transparent'}));sg.appendChild(mk('circle',{cx:KX+30,cy:ky,r:8,fill:'#FFC21A',stroke:'#1F1F1F','stroke-width':1.2}));const s1=mk('text',{x:KX+30,y:ky+.5,'text-anchor':'middle','dominant-baseline':'central',style:'font:700 10px sans-serif;fill:#1F1F1F'});s1.textContent='✦';sg.appendChild(s1);const s2=mk('text',{class:'kl',x:KX+58,y:ky,'dominant-baseline':'central'});s2.textContent='Where startups build';sg.appendChild(s2);keyg.appendChild(sg);
 let line=null,stars=false;const poster=document.getElementById('poster');
-const tog=()=>{stars=!stars;poster.classList.toggle('stars',stars);s2.style.fontWeight=stars?700:500;home();if(stars)show(`<div class="tg">✦ Startups</div><h4>Where startups build</h4><p>Marked stops are where health tech most often sells or plugs in, mostly at transfers. Tap one to see who builds there.</p>`,'#7A3E8E',sg)};
+const tog=()=>{stars=!stars;poster.classList.toggle('stars',stars);s2.style.fontWeight=stars?700:500;home();if(stars){ttl.textContent='WHERE STARTUPS BUILD';ttl.style.fill='#B88600';tsub.textContent='GOLD STOPS · TAP ONE TO SEE WHO BUILDS THERE';trule.setAttribute('stroke','#FFC21A');trule.setAttribute('stroke-width',4)}};
 sg.addEventListener('click',tog);sg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});
 function fadeTo(lines,sts){for(const k in L){L[k].els.forEach(e=>e.classList.toggle('fade',lines&&!lines.includes(k)));keys[k].classList.toggle('fade',lines&&!lines.includes(k))}for(const k in stEls)stEls[k].classList.toggle('fade',sts&&!sts.has(k))}
 const TAG={M:'Follow a premium dollar from employer to provider',G:'Tax dollars, from CMS to the safety net',C:'A loop, because care is',D:'Every visit leaves a trail',R:'From clinical trial to pharmacy counter',W:'From medical school to the exam room'};
@@ -176,7 +178,7 @@ const first=t=>t.split(/(?<=\.)\s/)[0];
 function place(el){const pr=poster.getBoundingClientRect(),r=el.getBoundingClientRect();const pw=pop.offsetWidth,ph=pop.offsetHeight;const cx=r.left+r.width/2-pr.left,top=r.top-pr.top,bot=r.bottom-pr.top;
 let x=Math.min(Math.max(8,cx-pw/2),pr.width-pw-8);let y=bot+10;if(y+ph>pr.height-8)y=Math.max(8,top-ph-10);pop.style.left=x+'px';pop.style.top=y+'px'}
 function show(html,c,anchor){pop.style.setProperty('--c',c);pop.innerHTML='<button class="x" aria-label="Close">×</button>'+html;pop.querySelector('.x').onclick=e=>{e.stopPropagation();home()};pop.classList.add('on');place(anchor)}
-function home(){line=null;fadeTo(null,null);pop.classList.remove('on');setTitle(null)}
+function home(){line=null;fadeTo(null,null);pop.classList.remove('on');setTitle(null);if(typeof stars!=='undefined'&&stars){ttl.textContent='WHERE STARTUPS BUILD';ttl.style.fill='#B88600';tsub.textContent='GOLD STOPS · TAP ONE TO SEE WHO BUILDS THERE';trule.setAttribute('stroke','#FFC21A');trule.setAttribute('stroke-width',4)}}
 function pickLine(k){if(line===k)return home();pop.classList.remove('on');line=k;fadeTo([k],new Set(L[k].stops));setTitle(k)}
 function pickStation(k){const s=S[k],ls=[...memb[k]];line=null;setTitle(null);const sts=new Set([k]);ls.forEach(l=>L[l].stops.forEach(x=>sts.add(x)));fadeTo(ls,sts);
 show(`<div class="tg">${ls.length>1?'Transfer · '+ls.map(l=>L[l].name).join(' + '):L[ls[0]].name+' line'}</div><h4>${s.n}</h4><p>${first(s.d)}</p><p class="ex">${s.ex}</p>${stars&&s.su?`<div class="su">✦ ${s.su}</div>`:''}${ls.length>1?`<div class="tr">${ls.map(l=>`<button data-l="${l}"><i style="background:${L[l].c}"></i>${L[l].name}</button>`).join('')}</div>`:''}`,L[ls[0]].c,stEls[k].querySelector('.hit'));
