@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthcare Metro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap">
+<style>
+:root{--paper:#F2EDE5;--wall:#E2DDD5;--ink:#1F1F1F;--soft:#6E6A63}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--wall);color:var(--ink);font-family:'Jost','Futura','Century Gothic',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:0 auto;padding:36px 20px 50px;display:flex;flex-wrap:wrap;gap:34px;align-items:flex-start;justify-content:center}
+.poster{flex:0 1 600px;min-width:0;background:var(--paper);border:16px solid #1C1C1D;box-shadow:0 30px 60px -20px rgba(40,30,20,.45),0 10px 20px rgba(40,30,20,.12)}
+svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.ln{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s}
+.st,.key{cursor:pointer;transition:opacity .3s}
+.st:focus,.key:focus{outline:none}.st:focus-visible .hit,.key:focus-visible rect.hl{stroke:#1F1F1F;stroke-width:1.5}
+.lbl{font:500 12px 'Jost',sans-serif;fill:#1F1F1F;pointer-events:none}
+.lbl.big{font:700 14px 'Jost',sans-serif;letter-spacing:.06em}
+.fade{opacity:.12}
+.star{opacity:0;transition:opacity .3s;pointer-events:none}
+.stars .star{opacity:1}
+.kt{font:600 10px 'Jost',sans-serif;letter-spacing:.2em;fill:#1F1F1F}
+.kl{font:500 12px 'Jost',sans-serif;fill:#1F1F1F}
+.title{transition:fill .3s;font:600 22px 'Jost',sans-serif;letter-spacing:.34em;fill:#1F1F1F}
+.sub{font:400 11px 'Jost',sans-serif;letter-spacing:.14em;fill:#6E6A63}
+.side{flex:1 1 320px;max-width:420px;min-width:0;position:sticky;top:20px}
+.info{background:var(--paper);padding:22px 22px 20px;border-top:5px solid var(--c,#1F1F1F)}
+.info .tg{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.info h2{font-weight:500;font-size:30px;line-height:1.05;margin:8px 0 12px;letter-spacing:-.01em}
+.info p{font-size:15px;line-height:1.6;margin:0 0 12px}
+.ex{font-size:13.5px;color:var(--soft)}
+.stops{list-style:none;margin:6px 0 0;padding:0}
+.stops li{position:relative;padding:0 0 14px 28px}
+.stops li:before{content:'';position:absolute;left:8px;top:9px;bottom:-9px;width:4px;background:var(--c)}
+.stops li:last-child:before{display:none}
+.stops li:after{content:'';position:absolute;left:3px;top:3px;width:8px;height:8px;border-radius:50%;background:var(--paper);border:3px solid var(--c)}
+.stops button{all:unset;cursor:pointer;font-weight:600;font-size:15px}
+.stops button:hover{text-decoration:underline}
+.stops span{display:block;font-size:13.5px;line-height:1.45;color:var(--soft)}
+.tr{display:flex;flex-wrap:wrap;gap:8px}
+.tr button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;border:1px solid #1F1F1F;border-radius:999px;padding:6px 12px}
+.tr i{width:18px;height:5px;border-radius:3px;display:inline-block}
+.su{margin-top:12px;font-size:13.5px;line-height:1.5;padding:10px 12px;background:#EDE3EF;color:#4B2257}
+.notes{margin-top:26px;border-top:1px solid #1F1F1F;padding-top:16px}
+.notes h3{font-size:11px;font-weight:600;letter-spacing:.24em;margin:0 0 12px}
+.notes p{font-size:14px;line-height:1.55;margin:0 0 12px;color:#333}
+.notes b{font-weight:600}
+.foot{font-size:12px;color:var(--soft);line-height:1.6;margin-top:16px}
+.foot a{color:var(--ink)}
+@media (max-width:760px){.wrap{padding:18px 10px 30px}.poster{border-width:8px}.side{position:static;max-width:none}.notes{margin-top:6px}}
+.poster{position:relative}
+.pop{position:absolute;z-index:4;width:min(250px,72%);background:#FFFDF9;border:1px solid #1F1F1F;border-top:4px solid var(--c,#1F1F1F);padding:12px 14px 12px;box-shadow:0 12px 30px rgba(40,30,20,.22);opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .18s,transform .18s}
+.pop.on{opacity:1;transform:none;pointer-events:auto}
+.pop .x{all:unset;position:absolute;right:8px;top:6px;cursor:pointer;font-size:18px;line-height:1;color:#6E6A63;padding:4px}
+.pop .tg{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#6E6A63}
+.pop h4{margin:3px 22px 6px 0;font-size:18px;font-weight:600;line-height:1.15}
+.pop p{margin:0 0 6px;font-size:13.5px;line-height:1.45}
+.pop .ex{font-size:12px;color:#6E6A63;margin:0}
+.pop .su{margin:8px 0 0;padding:6px 8px;font-size:12px}
+.pop .route{font-size:12.5px;line-height:1.6;margin:6px 0 0}
+.pop .route button{all:unset;cursor:pointer;font-weight:600;border-bottom:1px solid var(--c)}
+.pop .tr{margin-top:8px;gap:6px}.pop .tr button{font-size:12px;padding:3px 9px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="poster" id="poster">
+<svg id="map" viewBox="0 0 600 1270" role="img" aria-label="Minimal transit-map poster of the US healthcare system">
+<g id="mapg" transform="translate(40,4) scale(1.15)"><g id="tracks"></g><g id="stations"></g></g>
+<g id="keyg"></g><rect id="bgcatch" x="0" y="0" width="0" height="0"/>
+<line id="trule" x1="60" y1="1196" x2="540" y2="1196" stroke="#1F1F1F" stroke-width="1"/>
+<text id="ttl" class="title" x="60" y="1230">THE HEALTHCARE SYSTEM</text>
+<text id="tsub" class="sub" x="60" y="1252">UNITED STATES · FIVE LINES · TWENTY-FOUR STATIONS</text>
+</svg>
+<div class="pop" id="pop" role="dialog" aria-live="polite"></div>
+</div>
+<aside class="side">
+<div class="notes" style="margin-top:0;border-top:0;padding-top:0">
+<h3>HOW TO RIDE</h3>
+<p>Tap a line in the key to light it up, or tap any station for a quick card. Split rings are transfers, where one player does more than one job. Bars mark the end of a line.</p>
+<div style="border-top:1px solid #1F1F1F;margin:18px 0 14px"></div>
+<h3>SERVICE NOTES</h3>
+<p><b>Every line stops at the patient but one.</b> Care, data and drugs all pass through. Money never does, even though patients pay premiums, copays and deductibles.</p>
+<p><b>The dashed spur is Medicare Advantage.</b> Medicare hands part of its money to private insurers, which run the plans.</p>
+<p><b>Some stations share an owner.</b> The three biggest PBMs belong to insurers: OptumRx to UnitedHealth, Express Scripts to Cigna, and CVS Caremark to CVS Health, which also owns Aetna.</p>
+<p><b>Dentists sit on the care loop but off the money line.</b> Dental is insured separately, and traditional Medicare doesn’t cover most routine dental care.</p>
+<p class="foot">Simplified for learning; real relationships vary by plan and state. Ownership facts from KFF and Drug Channels Institute. By Dr. Harsimrat Kaur, MSPH, BDS · <a href="https://harsimratkaur.com">harsimratkaur.com</a></p>
+</div>
+</aside>
+</div>
+<script>
+const S={
+EMPR:{x:70,y:70,n:'Employers',lp:'r',d:'Most working-age Americans get insurance through work. Large employers often self-insure: they carry the risk and hire an insurer or TPA to run the plan.',ex:'Any company offering health benefits'},
+BRK:{x:70,y:150,n:'Brokers & TPAs',lp:'r',d:'The quiet middle: brokers and consultants help employers choose plans and vendors, and third-party administrators process claims for self-insured employers.',ex:'Benefits brokers, consultants, TPAs',su:'Employers often buy health tech through their broker, so brokers are a key sales channel.'},
+INS:{x:200,y:230,n:'Insurers',lp:'t',d:'They pool premiums and pay claims. Beyond employer plans, they run Medicare Advantage and most Medicaid plans, and the biggest also own PBMs and clinics.',ex:'UnitedHealthcare, Elevance, Aetna, Cigna, Humana'},
+PAY:{x:200,y:320,n:'Payment models',lp:'r',d:'The stop that decides incentives. Fee-for-service pays per visit or test, so volume pays. Value-based models (shared savings, bundles, capitation) pay for outcomes, so keeping people healthy pays.',ex:'Fee-for-service, ACOs, bundled payments, capitation',su:'Value-based care created many health tech markets: providers paid for outcomes buy prevention, monitoring and analytics.'},
+HOS:{x:200,y:450,n:'Hospitals',lp:'br',d:'Where the money and care lines meet. Academic, nonprofit and for-profit systems earn most of their margin from employer plans.',ex:'Johns Hopkins, CommonSpirit, HCA'},
+PG:{x:70,y:450,n:'Physician groups',lp:'br',d:'Primary care and specialist practices: independent, hospital-owned, insurer-owned or private-equity backed. Many take capitation from Medicare Advantage.',ex:'Optum’s physician groups, Oak Street, independents'},
+CMS:{x:330,y:70,n:'Government / CMS',lp:'l',d:'Federal and state governments fund Medicare, Medicaid, the VA and ACA subsidies. CMS also writes payment rules that much of the industry copies.',ex:'CMS, state Medicaid agencies, the VA'},
+MCR:{x:330,y:150,n:'Medicare',lp:'r',d:'Coverage for people 65+. Traditional Medicare pays providers directly; Medicare Advantage hands the money to private insurers, which is why a branch runs to the Insurers station.',ex:'Parts A, B and D, and Medicare Advantage'},
+MCD:{x:330,y:300,n:'Medicaid',lp:'r',d:'Coverage for low-income people and children, funded by states and the federal government and usually run by private managed-care plans.',ex:'State Medicaid programs, CHIP'},
+SN:{x:330,y:450,n:'Safety net',lp:'r',d:'Public hospitals, community health centers (FQHCs) and rural hospitals. They rely on Medicaid and care for the uninsured.',ex:'FQHCs, public and critical access hospitals'},
+PT:{x:200,y:560,n:'Patient',big:1,d:'The central interchange. The care, data and drug lines all start or end here. The money line is the only one that doesn’t stop here, even though patients pay premiums, copays and deductibles.',ex:'Plus caregivers and family'},
+FD:{x:70,y:560,n:'Retail & virtual',lp:'b',d:'The new front door: urgent care, pharmacy clinics and telehealth. Often the first stop, and often owned by insurers or pharmacy chains.',ex:'MinuteClinic, One Medical, Teladoc',su:'Virtual-first care and navigation startups compete for this front door.'},
+DEN:{x:70,y:505,n:'Dentists & DSOs',lp:'r',d:'Oral care sits on the care loop, but dental insurance is a separate, low-cap product, and traditional Medicare doesn’t cover most routine dental care. Dental support organizations run many practices.',ex:'Independent dentists, DSOs, FQHC dental clinics',su:'Dental AI, teledentistry and access tools work here.'},
+PAC:{x:330,y:505,n:'Rehab & home',lp:'r',d:'Post-acute care after a hospital stay: skilled nursing, home health and hospice. Value-based payment made it a big cost-control target.',ex:'Skilled nursing facilities, home health, hospice'},
+LAB:{x:200,y:630,n:'Labs & Dx',lp:'l',d:'Blood work, imaging and pathology, billed per test, producing structured data that research and AI run on.',ex:'Quest, Labcorp'},
+EHR:{x:200,y:690,n:'EHR',lp:'l',d:'Electronic health records: the operating system of care and the main store of clinical data. Integrating with it is the hardest step for most startups.',ex:'Epic, Oracle Health',su:'AI scribes, clinical AI and data platforms all plug in here.'},
+CLM:{x:200,y:750,n:'Claims & billing',lp:'l',d:'Codes, claims and denials move between providers and payers. Claims are the second big data source, and they connect the data line back to the money.',ex:'Clearinghouses, Waystar, Availity',su:'Revenue-cycle automation and prior-authorization AI live here.'},
+RES:{x:200,y:820,n:'Researchers',lp:'tr',d:'Turn trial, EHR and claims data into evidence that shapes new drugs, devices and guidelines.',ex:'Academic medical centers, NIH-funded labs, real-world evidence teams',su:'Real-world data and AI benchmark companies sell here.'},
+PHL:{x:70,y:820,n:'Public health',lp:'b',d:'Prevention, vaccines and disease surveillance for whole populations, built on data from clinics and labs.',ex:'CDC, state and local health departments'},
+PBM:{x:270,y:630,n:'PBM & pharmacy',lp:'r',d:'PBMs negotiate drug rebates for insurers and decide which drugs are covered and what patients pay. The biggest are owned by insurers.',ex:'OptumRx, Express Scripts, CVS Caremark',su:'Drug pricing transparency and pharmacy startups target this stop.'},
+SUP:{x:340,y:700,n:'Supply chain',lp:'r',d:'Wholesalers move drugs to pharmacies and hospitals, and group purchasing organizations negotiate hospital prices.',ex:'McKesson, Cencora, Cardinal Health; Vizient, Premier'},
+FDA:{x:340,y:780,n:'FDA',lp:'r',d:'Approves drugs and clears devices, including AI software. Nothing moves up the drug line without it.',ex:'FDA drug, device and digital health centers'},
+PH:{x:340,y:860,n:'Pharma',lp:'r',d:'Where the data and drug lines meet: evidence from research shapes which drugs get built, and approved drugs head up the line toward the patient.',ex:'Pfizer, Eli Lilly, Novo Nordisk; medtech like Medtronic'},
+CRO:{x:340,y:930,n:'CROs',lp:'r',d:'Contract research organizations run clinical trials for pharma and medtech. This is where the drug line begins.',ex:'IQVIA, ICON'}};
+const L={
+M:{name:'Money',c:'#C4553F',paths:[['EMPR','BRK',[150,230],'INS','PAY','HOS'],['PAY','PG']],stops:['EMPR','BRK','INS','PAY','HOS','PG'],d:'Follow a premium dollar. It leaves the employer, passes brokers and insurers, gets turned into a payment model, and lands at hospitals and physician groups.',note:{EMPR:'Pay premiums for employees',BRK:'Pick the plan, take a cut',INS:'Pool the money, pay claims',PAY:'Fee-for-service or value-based',HOS:'Paid per service or per outcome',PG:'Often paid per patient per month'}},
+G:{name:'Government',c:'#356A9F',paths:[['CMS','MCR','MCD','SN'],['MCR',[250,230],'INS']],stops:['CMS','MCR','INS','MCD','SN'],d:'Taxpayer money. CMS funds Medicare and Medicaid; a branch hands Medicare Advantage and Medicaid plans to private insurers; the line ends at the safety net.',note:{CMS:'Funds programs, sets payment rules',MCR:'Coverage for people 65+',INS:'Runs Medicare Advantage and Medicaid plans',MCD:'Coverage for low-income families',SN:'Relies most on Medicaid'}},
+C:{name:'Care',c:'#232323',paths:[['PT','FD','DEN','PG','HOS','SN','PAC',[275,560],'PT']],stops:['PT','FD','DEN','PG','HOS','SN','PAC','PT'],d:'A loop, because care is. The patient enters through a front door, moves through clinics and hospitals, recovers at home, and comes back around.',note:['Something feels off','Urgent care or a virtual visit','The mouth, on a separate insurance track','Primary care and specialists','Procedures and inpatient care','Care for the uninsured','Recovery and home care','Back home, ideally healthier']},
+D:{name:'Data',c:'#4F9384',paths:[['PT','LAB','EHR','CLM','RES',[240,860],'PH'],['RES','PHL']],stops:['PT','LAB','EHR','CLM','RES','PHL','PH'],d:'Every visit leaves a trail. Labs, records and claims flow into research, which feeds public health and the next generation of drugs.',note:{PT:'Every visit creates data',LAB:'Results as structured data',EHR:'The clinical record',CLM:'The billing record',RES:'Evidence from real-world data',PHL:'Population signals',PH:'Shapes what gets built next'}},
+R:{name:'Drugs',c:'#D9A03A',paths:[['CRO','PH','FDA','SUP','PBM','PT']],stops:['CRO','PH','FDA','SUP','PBM','PT'],d:'From trial to medicine cabinet: drugs are tested, approved, distributed, priced by PBMs and dispensed to the patient.',note:{CRO:'Run the clinical trials',PH:'Develops and makes the drug',FDA:'Approves it',SUP:'Wholesalers distribute it',PBM:'Sets coverage and copay',PT:'Picks it up at the pharmacy'}}};
+const STARS=['FD','DEN','PAY','EHR','CLM','RES','PBM','BRK'];
+L.G.dash=[1];
+const ns='http://www.w3.org/2000/svg';
+const mk=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const P=p=>typeof p==='string'?[S[p].x,S[p].y]:p;
+const tracks=document.getElementById('tracks'),stg=document.getElementById('stations');
+for(const k in L){L[k].els=L[k].paths.map((pp,i)=>{const d=pp.map((p,j)=>{const[x,y]=P(p);return(j?'L':'M')+x+' '+y}).join(' ');const a={class:'ln',d,stroke:L[k].c};if((L[k].dash||[]).includes(i))Object.assign(a,{'stroke-dasharray':'10 9','stroke-linecap':'butt'});const e=mk('path',a);tracks.appendChild(e);return e})}
+const memb={};for(const k in L)L[k].paths.flat().forEach(p=>{if(typeof p==='string'){(memb[p]=memb[p]||new Set()).add(k)}});
+const ends={};for(const k in L){const cnt={};L[k].paths.flat().forEach(p=>{if(typeof p==='string')cnt[p]=(cnt[p]||0)+1});L[k].paths.forEach(pp=>{[[0,1],[pp.length-1,pp.length-2]].forEach(([a,b])=>{const s=pp[a];if(typeof s==='string'&&memb[s].size===1&&cnt[s]===1&&pp[0]!==pp[pp.length-1]){const[x1,y1]=P(s),[x2,y2]=P(pp[b]);ends[s]={dx:x2-x1,dy:y2-y1,c:L[k].c}}})})}
+function arcs(g,cx,cy,r,cols,sw){if(cols.length===1){g.appendChild(mk('circle',{cx,cy,r,fill:'#F2EDE5',stroke:cols[0],'stroke-width':sw}));return}
+g.appendChild(mk('circle',{cx,cy,r,fill:'#F2EDE5'}));const n=cols.length;cols.forEach((c,i)=>{const a0=(-90+i*360/n)*Math.PI/180,a1=(-90+(i+1)*360/n)*Math.PI/180;g.appendChild(mk('path',{d:`M${cx+r*Math.cos(a0)} ${cy+r*Math.sin(a0)} A${r} ${r} 0 ${360/n>180?1:0} 1 ${cx+r*Math.cos(a1)} ${cy+r*Math.sin(a1)}`,fill:'none',stroke:c,'stroke-width':sw}))})}
+const stEls={};
+for(const k in S){const s=S[k],ls=[...memb[k]],cols=ls.map(l=>L[l].c),inter=ls.length>1;const g=mk('g',{class:'st',tabindex:0,role:'button','aria-label':s.n});
+g.appendChild(mk('circle',{class:'hit',cx:s.x,cy:s.y,r:16,fill:'transparent'}));
+if(ends[k]){const e=ends[k],len=Math.hypot(e.dx,e.dy),nx=-e.dy/len,ny=e.dx/len;g.appendChild(mk('line',{x1:s.x-nx*11,y1:s.y-ny*11,x2:s.x+nx*11,y2:s.y+ny*11,stroke:'#1F1F1F','stroke-width':6}))}
+if(s.big){arcs(g,s.x,s.y,15,cols,7);g.appendChild(mk('circle',{cx:s.x,cy:s.y,r:4.5,fill:'#1F1F1F'}))}
+else if(inter){arcs(g,s.x,s.y,9.5,cols,6);g.appendChild(mk('circle',{cx:s.x,cy:s.y,r:3.2,fill:'none',stroke:'#1F1F1F','stroke-width':2}))}
+else arcs(g,s.x,s.y,6,cols,3.5);
+let tx=s.x,ty=s.y,an='start',bl='central',cls='lbl';const o=s.big?0:inter?16:ends[k]?18:12;
+if(s.big){ty=s.y-28;an='middle';cls='lbl big'}else if(s.lp==='r'){tx+=o}else if(s.lp==='l'){tx-=o;an='end'}else if(s.lp==='t'){ty-=o+3;an='middle';bl='auto'}else if(s.lp==='b'){ty+=o+9;an='middle'}else if(s.lp==='br'){tx+=8;ty+=o+9}else if(s.lp==='tr'){tx+=10;ty-=o}
+const t=mk('text',{class:cls,x:tx,y:ty,'text-anchor':an,'dominant-baseline':bl});t.textContent=s.big?'PATIENT':s.n;g.appendChild(t);
+if(STARS.includes(k)){const sx=s.lp==='l'||s.lp==='b'?s.x+13:s.x-13;const st=mk('text',{class:'star',x:sx,y:s.y-12,'text-anchor':'middle','dominant-baseline':'central',style:'font:700 13px sans-serif;fill:#7A3E8E'});st.textContent='✦';g.appendChild(st)}
+g.addEventListener('click',()=>pickStation(k));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickStation(k)}});
+stg.appendChild(g);stEls[k]=g}
+const keyg=document.getElementById('keyg');const KX=56,KY=1012;
+keyg.appendChild(mk('rect',{x:KX,y:KY,width:190,height:162,fill:'#F2EDE5',stroke:'#1F1F1F','stroke-width':1.2}));
+const kt=mk('text',{class:'kt',x:KX+14,y:KY+22});kt.textContent='KEY TO LINES';keyg.appendChild(kt);
+const keys={};let ky=KY+44;
+for(const k in L){const g=mk('g',{class:'key',tabindex:0,role:'button','aria-label':'Ride the '+L[k].name+' line'});g.appendChild(mk('rect',{class:'hl',x:KX+6,y:ky-11,width:178,height:22,fill:'transparent'}));
+g.appendChild(mk('line',{x1:KX+14,y1:ky,x2:KX+46,y2:ky,stroke:L[k].c,'stroke-width':6,'stroke-linecap':'round'}));const t=mk('text',{class:'kl',x:KX+58,y:ky,'dominant-baseline':'central'});t.textContent=L[k].name;g.appendChild(t);
+g.addEventListener('click',()=>pickLine(k));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickLine(k)}});keyg.appendChild(g);keys[k]=g;ky+=22}
+const sg=mk('g',{class:'key',tabindex:0,role:'button','aria-label':'Show where startups build'});sg.appendChild(mk('rect',{class:'hl',x:KX+6,y:ky-11,width:178,height:22,fill:'transparent'}));const s1=mk('text',{x:KX+30,y:ky,'text-anchor':'middle','dominant-baseline':'central',style:'font:700 14px sans-serif;fill:#7A3E8E'});s1.textContent='✦';sg.appendChild(s1);const s2=mk('text',{class:'kl',x:KX+58,y:ky,'dominant-baseline':'central'});s2.textContent='Where startups build';sg.appendChild(s2);keyg.appendChild(sg);
+let line=null,stars=false;const poster=document.getElementById('poster');
+const tog=()=>{stars=!stars;poster.classList.toggle('stars',stars);s2.style.fontWeight=stars?700:500;home();if(stars)show(`<div class="tg">✦ Startups</div><h4>Where startups build</h4><p>Marked stops are where health tech most often sells or plugs in, mostly at transfers. Tap one to see who builds there.</p>`,'#7A3E8E',sg)};
+sg.addEventListener('click',tog);sg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});
+function fadeTo(lines,sts){for(const k in L){L[k].els.forEach(e=>e.classList.toggle('fade',lines&&!lines.includes(k)));keys[k].classList.toggle('fade',lines&&!lines.includes(k))}for(const k in stEls)stEls[k].classList.toggle('fade',sts&&!sts.has(k))}
+const TAG={M:'Follow a premium dollar from employer to provider',G:'Tax dollars, from CMS to the safety net',C:'A loop, because care is',D:'Every visit leaves a trail',R:'From clinical trial to pharmacy counter'};
+const pop=document.getElementById('pop');const ttl=document.getElementById('ttl'),tsub=document.getElementById('tsub'),trule=document.getElementById('trule');
+function setTitle(k){if(!k){ttl.textContent='THE HEALTHCARE SYSTEM';tsub.textContent='UNITED STATES · FIVE LINES · TWENTY-FOUR STATIONS';ttl.style.fill='';trule.setAttribute('stroke','#1F1F1F');trule.setAttribute('stroke-width',1);return}
+ttl.textContent=('THE '+L[k].name+' LINE').toUpperCase();ttl.style.fill=L[k].c;tsub.textContent=TAG[k].toUpperCase();trule.setAttribute('stroke',L[k].c);trule.setAttribute('stroke-width',4)}
+const svg=document.getElementById('map');
+const first=t=>t.split(/(?<=\.)\s/)[0];
+function place(el){const pr=poster.getBoundingClientRect(),r=el.getBoundingClientRect();const pw=pop.offsetWidth,ph=pop.offsetHeight;const cx=r.left+r.width/2-pr.left,top=r.top-pr.top,bot=r.bottom-pr.top;
+let x=Math.min(Math.max(8,cx-pw/2),pr.width-pw-8);let y=bot+10;if(y+ph>pr.height-8)y=Math.max(8,top-ph-10);pop.style.left=x+'px';pop.style.top=y+'px'}
+function show(html,c,anchor){pop.style.setProperty('--c',c);pop.innerHTML='<button class="x" aria-label="Close">×</button>'+html;pop.querySelector('.x').onclick=e=>{e.stopPropagation();home()};pop.classList.add('on');place(anchor)}
+function home(){line=null;fadeTo(null,null);pop.classList.remove('on');setTitle(null)}
+function pickLine(k){if(line===k)return home();pop.classList.remove('on');line=k;fadeTo([k],new Set(L[k].stops));setTitle(k)}
+function pickStation(k){const s=S[k],ls=[...memb[k]];line=null;setTitle(null);const sts=new Set([k]);ls.forEach(l=>L[l].stops.forEach(x=>sts.add(x)));fadeTo(ls,sts);
+show(`<div class="tg">${ls.length>1?'Transfer · '+ls.map(l=>L[l].name).join(' + '):L[ls[0]].name+' line'}</div><h4>${s.n}</h4><p>${first(s.d)}</p><p class="ex">${s.ex}</p>${stars&&s.su?`<div class="su">✦ ${s.su}</div>`:''}${ls.length>1?`<div class="tr">${ls.map(l=>`<button data-l="${l}"><i style="background:${L[l].c}"></i>${L[l].name}</button>`).join('')}</div>`:''}`,L[ls[0]].c,stEls[k].querySelector('.hit'));
+pop.querySelectorAll('.tr button').forEach(b=>b.onclick=e=>{e.stopPropagation();pickLine(b.dataset.l)})}
+svg.addEventListener('click',e=>{if(!e.target.closest('.st,.key'))home()});
+window.addEventListener('resize',()=>{if(pop.classList.contains('on'))home()});
+home();
+</script>
+</body>
+</html>
