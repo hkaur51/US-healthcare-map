@@ -68,12 +68,12 @@ svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:no
 <body>
 <div class="wrap">
 <div class="poster" id="poster">
-<svg id="map" viewBox="0 0 600 1270" role="img" aria-label="Minimal transit-map poster of the US healthcare system">
-<g id="mapg" transform="translate(40,4) scale(1.15)"><g id="tracks"></g><g id="stations"></g></g>
+<svg id="map" viewBox="0 0 600 1296" role="img" aria-label="Minimal transit-map poster of the US healthcare system">
+<g id="mapg" transform="translate(68,4) scale(1.15)"><g id="tracks"></g><g id="stations"></g></g>
 <g id="keyg"></g><rect id="bgcatch" x="0" y="0" width="0" height="0"/>
-<line id="trule" x1="60" y1="1196" x2="540" y2="1196" stroke="#1F1F1F" stroke-width="1"/>
-<text id="ttl" class="title" x="60" y="1230">THE HEALTHCARE SYSTEM</text>
-<text id="tsub" class="sub" x="60" y="1252">UNITED STATES · FIVE LINES · TWENTY-FOUR STATIONS</text>
+<line id="trule" x1="60" y1="1222" x2="540" y2="1222" stroke="#1F1F1F" stroke-width="1"/>
+<text id="ttl" class="title" x="60" y="1256">THE HEALTHCARE SYSTEM</text>
+<text id="tsub" class="sub" x="60" y="1278">UNITED STATES · SIX LINES · TWENTY-NINE STATIONS</text>
 </svg>
 <div class="pop" id="pop" role="dialog" aria-live="polite"></div>
 </div>
@@ -86,6 +86,7 @@ svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:no
 <p><b>Every line stops at the patient but one.</b> Care, data and drugs all pass through. Money never does, even though patients pay premiums, copays and deductibles.</p>
 <p><b>The dashed spur is Medicare Advantage.</b> Medicare hands part of its money to private insurers, which run the plans.</p>
 <p><b>Some stations share an owner.</b> The three biggest PBMs belong to insurers: OptumRx to UnitedHealth, Express Scripts to Cigna, and CVS Caremark to CVS Health, which also owns Aetna.</p>
+<p><b>The workforce line feeds the whole system.</b> Schools, licensing boards, staffing firms and practice-management companies decide who is available to care for patients, and where.</p>
 <p><b>Dentists sit on the care loop but off the money line.</b> Dental is insured separately, and traditional Medicare doesn’t cover most routine dental care.</p>
 <p class="foot">Simplified for learning; real relationships vary by plan and state. Ownership facts from KFF and Drug Channels Institute. By Dr. Harsimrat Kaur, MSPH, BDS · <a href="https://harsimratkaur.com">harsimratkaur.com</a></p>
 </div>
@@ -113,17 +114,24 @@ CLM:{x:200,y:750,n:'Claims & billing',lp:'l',d:'Codes, claims and denials move b
 RES:{x:200,y:820,n:'Researchers',lp:'tr',d:'Turn trial, EHR and claims data into evidence that shapes new drugs, devices and guidelines.',ex:'Academic medical centers, NIH-funded labs, real-world evidence teams',su:'Real-world data and AI benchmark companies sell here.'},
 PHL:{x:70,y:820,n:'Public health',lp:'b',d:'Prevention, vaccines and disease surveillance for whole populations, built on data from clinics and labs.',ex:'CDC, state and local health departments'},
 PBM:{x:270,y:630,n:'PBM & pharmacy',lp:'r',d:'PBMs negotiate drug rebates for insurers and decide which drugs are covered and what patients pay. The biggest are owned by insurers.',ex:'OptumRx, Express Scripts, CVS Caremark',su:'Drug pricing transparency and pharmacy startups target this stop.'},
-SUP:{x:340,y:700,n:'Supply chain',lp:'r',d:'Wholesalers move drugs to pharmacies and hospitals, and group purchasing organizations negotiate hospital prices.',ex:'McKesson, Cencora, Cardinal Health; Vizient, Premier'},
+SUP:{x:340,y:695,n:'Supply chain',lp:'r',d:'Wholesalers move drugs to pharmacies and hospitals, and group purchasing organizations negotiate hospital prices.',ex:'McKesson, Cencora, Cardinal Health; Vizient, Premier'},
 FDA:{x:340,y:780,n:'FDA',lp:'r',d:'Approves drugs and clears devices, including AI software. Nothing moves up the drug line without it.',ex:'FDA drug, device and digital health centers'},
 PH:{x:340,y:860,n:'Pharma',lp:'r',d:'Where the data and drug lines meet: evidence from research shapes which drugs get built, and approved drugs head up the line toward the patient.',ex:'Pfizer, Eli Lilly, Novo Nordisk; medtech like Medtronic'},
-CRO:{x:340,y:930,n:'CROs',lp:'r',d:'Contract research organizations run clinical trials for pharma and medtech. This is where the drug line begins.',ex:'IQVIA, ICON'}};
+CRO:{x:340,y:930,n:'CROs',lp:'r',d:'Contract research organizations run clinical trials for pharma and medtech. This is where the drug line begins.',ex:'IQVIA, ICON'},
+SCH:{x:70,y:240,n:'Schools & residency',sl:'Med schools',lp:'l',d:'Medical, nursing and dental schools train the workforce. Residency training is funded largely by Medicare, so the workforce line starts close to the government line.',ex:'Medical, nursing and dental schools; teaching hospitals'},
+LIC:{x:70,y:292,n:'Licensing & credentialing',sl:'Licensing',lp:'l',d:'State boards license clinicians, accreditors inspect facilities, and hospitals and insurers credential every clinician before they can practice or bill. Slow credentialing is a classic bottleneck.',ex:'State medical and nursing boards, the Joint Commission, CAQH',su:'Credentialing and licensing automation startups build here.'},
+STF:{x:70,y:344,n:'Staffing & locums',sl:'Staffing',lp:'l',d:'Staffing firms fill shortages with travel nurses and locum doctors, and outsourced groups staff entire departments such as emergency medicine and anesthesia.',ex:'AMN Healthcare, Aya, CHG; TeamHealth, Envision',su:'Workforce marketplaces and scheduling tools compete here.'},
+MSO:{x:70,y:396,n:'Practice & specialty management',sl:'Practice mgmt',lp:'l',d:'Management services organizations and specialty platforms run the business side of practices (hiring, billing, contracts) and help them take on value-based contracts. Many are private-equity backed.',ex:'Privia, Aledade, US Anesthesia Partners, DSOs',su:'Value-based enablers and practice-management software sit here.'},
+MKT:{x:340,y:740,n:'Market access & HEOR',sl:'Market access',lp:'r',d:'After approval, a drug still has to prove it is worth paying for. Health economics (HEOR), pricing and market access teams and consultancies build that evidence and negotiate with payers and PBMs.',ex:'Pharma market access teams, HEOR and life sciences consulting firms'}
+};
 const L={
 M:{name:'Money',c:'#C4553F',paths:[['EMPR','BRK',[150,230],'INS','PAY','HOS'],['PAY','PG']],stops:['EMPR','BRK','INS','PAY','HOS','PG'],d:'Follow a premium dollar. It leaves the employer, passes brokers and insurers, gets turned into a payment model, and lands at hospitals and physician groups.',note:{EMPR:'Pay premiums for employees',BRK:'Pick the plan, take a cut',INS:'Pool the money, pay claims',PAY:'Fee-for-service or value-based',HOS:'Paid per service or per outcome',PG:'Often paid per patient per month'}},
 G:{name:'Government',c:'#356A9F',paths:[['CMS','MCR','MCD','SN'],['MCR',[250,230],'INS']],stops:['CMS','MCR','INS','MCD','SN'],d:'Taxpayer money. CMS funds Medicare and Medicaid; a branch hands Medicare Advantage and Medicaid plans to private insurers; the line ends at the safety net.',note:{CMS:'Funds programs, sets payment rules',MCR:'Coverage for people 65+',INS:'Runs Medicare Advantage and Medicaid plans',MCD:'Coverage for low-income families',SN:'Relies most on Medicaid'}},
 C:{name:'Care',c:'#232323',paths:[['PT','FD','DEN','PG','HOS','SN','PAC',[275,560],'PT']],stops:['PT','FD','DEN','PG','HOS','SN','PAC','PT'],d:'A loop, because care is. The patient enters through a front door, moves through clinics and hospitals, recovers at home, and comes back around.',note:['Something feels off','Urgent care or a virtual visit','The mouth, on a separate insurance track','Primary care and specialists','Procedures and inpatient care','Care for the uninsured','Recovery and home care','Back home, ideally healthier']},
 D:{name:'Data',c:'#4F9384',paths:[['PT','LAB','EHR','CLM','RES',[240,860],'PH'],['RES','PHL']],stops:['PT','LAB','EHR','CLM','RES','PHL','PH'],d:'Every visit leaves a trail. Labs, records and claims flow into research, which feeds public health and the next generation of drugs.',note:{PT:'Every visit creates data',LAB:'Results as structured data',EHR:'The clinical record',CLM:'The billing record',RES:'Evidence from real-world data',PHL:'Population signals',PH:'Shapes what gets built next'}},
-R:{name:'Drugs',c:'#D9A03A',paths:[['CRO','PH','FDA','SUP','PBM','PT']],stops:['CRO','PH','FDA','SUP','PBM','PT'],d:'From trial to medicine cabinet: drugs are tested, approved, distributed, priced by PBMs and dispensed to the patient.',note:{CRO:'Run the clinical trials',PH:'Develops and makes the drug',FDA:'Approves it',SUP:'Wholesalers distribute it',PBM:'Sets coverage and copay',PT:'Picks it up at the pharmacy'}}};
-const STARS=['FD','DEN','PAY','EHR','CLM','RES','PBM','BRK'];
+W:{name:'Workforce',c:'#B56B93',paths:[['SCH','LIC','STF','MSO','PG']],stops:['SCH','LIC','STF','MSO','PG'],d:'People are the scarcest input. Clinicians are trained, licensed, placed by staffing firms and managed by practice platforms before they ever see a patient.',note:{SCH:'Train doctors, nurses and dentists',LIC:'License and credential them',STF:'Fill shortages and staff whole departments',MSO:'Run the business side of practices',PG:'Where clinicians actually practice'}},
+R:{name:'Drugs',c:'#D9A03A',paths:[['CRO','PH','FDA','MKT','SUP','PBM','PT']],stops:['CRO','PH','FDA','MKT','SUP','PBM','PT'],d:'From trial to medicine cabinet: drugs are tested, approved, distributed, priced by PBMs and dispensed to the patient.',note:{CRO:'Run the clinical trials',PH:'Develops and makes the drug',FDA:'Approves it',MKT:'Proves it’s worth paying for',SUP:'Wholesalers distribute it',PBM:'Sets coverage and copay',PT:'Picks it up at the pharmacy'}}};
+const STARS=['FD','DEN','PAY','EHR','CLM','RES','PBM','BRK','LIC','STF','MSO'];
 L.G.dash=[1];
 const ns='http://www.w3.org/2000/svg';
 const mk=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);return e};
@@ -143,12 +151,12 @@ else if(inter){arcs(g,s.x,s.y,9.5,cols,6);g.appendChild(mk('circle',{cx:s.x,cy:s
 else arcs(g,s.x,s.y,6,cols,3.5);
 let tx=s.x,ty=s.y,an='start',bl='central',cls='lbl';const o=s.big?0:inter?16:ends[k]?18:12;
 if(s.big){ty=s.y-28;an='middle';cls='lbl big'}else if(s.lp==='r'){tx+=o}else if(s.lp==='l'){tx-=o;an='end'}else if(s.lp==='t'){ty-=o+3;an='middle';bl='auto'}else if(s.lp==='b'){ty+=o+9;an='middle'}else if(s.lp==='br'){tx+=8;ty+=o+9}else if(s.lp==='tr'){tx+=10;ty-=o}
-const t=mk('text',{class:cls,x:tx,y:ty,'text-anchor':an,'dominant-baseline':bl});t.textContent=s.big?'PATIENT':s.n;g.appendChild(t);
+const t=mk('text',{class:cls,x:tx,y:ty,'text-anchor':an,'dominant-baseline':bl});t.textContent=s.big?'PATIENT':(s.sl||s.n);g.appendChild(t);
 if(STARS.includes(k)){const sx=s.lp==='l'||s.lp==='b'?s.x+13:s.x-13;const st=mk('text',{class:'star',x:sx,y:s.y-12,'text-anchor':'middle','dominant-baseline':'central',style:'font:700 13px sans-serif;fill:#7A3E8E'});st.textContent='✦';g.appendChild(st)}
 g.addEventListener('click',()=>pickStation(k));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickStation(k)}});
 stg.appendChild(g);stEls[k]=g}
 const keyg=document.getElementById('keyg');const KX=56,KY=1012;
-keyg.appendChild(mk('rect',{x:KX,y:KY,width:190,height:162,fill:'#F2EDE5',stroke:'#1F1F1F','stroke-width':1.2}));
+keyg.appendChild(mk('rect',{x:KX,y:KY,width:190,height:184,fill:'#F2EDE5',stroke:'#1F1F1F','stroke-width':1.2}));
 const kt=mk('text',{class:'kt',x:KX+14,y:KY+22});kt.textContent='KEY TO LINES';keyg.appendChild(kt);
 const keys={};let ky=KY+44;
 for(const k in L){const g=mk('g',{class:'key',tabindex:0,role:'button','aria-label':'Ride the '+L[k].name+' line'});g.appendChild(mk('rect',{class:'hl',x:KX+6,y:ky-11,width:178,height:22,fill:'transparent'}));
@@ -159,9 +167,9 @@ let line=null,stars=false;const poster=document.getElementById('poster');
 const tog=()=>{stars=!stars;poster.classList.toggle('stars',stars);s2.style.fontWeight=stars?700:500;home();if(stars)show(`<div class="tg">✦ Startups</div><h4>Where startups build</h4><p>Marked stops are where health tech most often sells or plugs in, mostly at transfers. Tap one to see who builds there.</p>`,'#7A3E8E',sg)};
 sg.addEventListener('click',tog);sg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});
 function fadeTo(lines,sts){for(const k in L){L[k].els.forEach(e=>e.classList.toggle('fade',lines&&!lines.includes(k)));keys[k].classList.toggle('fade',lines&&!lines.includes(k))}for(const k in stEls)stEls[k].classList.toggle('fade',sts&&!sts.has(k))}
-const TAG={M:'Follow a premium dollar from employer to provider',G:'Tax dollars, from CMS to the safety net',C:'A loop, because care is',D:'Every visit leaves a trail',R:'From clinical trial to pharmacy counter'};
+const TAG={M:'Follow a premium dollar from employer to provider',G:'Tax dollars, from CMS to the safety net',C:'A loop, because care is',D:'Every visit leaves a trail',R:'From clinical trial to pharmacy counter',W:'From medical school to the exam room'};
 const pop=document.getElementById('pop');const ttl=document.getElementById('ttl'),tsub=document.getElementById('tsub'),trule=document.getElementById('trule');
-function setTitle(k){if(!k){ttl.textContent='THE HEALTHCARE SYSTEM';tsub.textContent='UNITED STATES · FIVE LINES · TWENTY-FOUR STATIONS';ttl.style.fill='';trule.setAttribute('stroke','#1F1F1F');trule.setAttribute('stroke-width',1);return}
+function setTitle(k){if(!k){ttl.textContent='THE HEALTHCARE SYSTEM';tsub.textContent='UNITED STATES · SIX LINES · TWENTY-NINE STATIONS';ttl.style.fill='';trule.setAttribute('stroke','#1F1F1F');trule.setAttribute('stroke-width',1);return}
 ttl.textContent=('THE '+L[k].name+' LINE').toUpperCase();ttl.style.fill=L[k].c;tsub.textContent=TAG[k].toUpperCase();trule.setAttribute('stroke',L[k].c);trule.setAttribute('stroke-width',4)}
 const svg=document.getElementById('map');
 const first=t=>t.split(/(?<=\.)\s/)[0];
