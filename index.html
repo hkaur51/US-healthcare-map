@@ -90,7 +90,7 @@ svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:no
 <p><b>Some stations share an owner.</b> The three biggest PBMs (pharmacy benefit managers) belong to insurers: OptumRx to UnitedHealth, Express Scripts to Cigna, and CVS Caremark to CVS Health, which also owns Aetna.</p>
 <p><b>The workforce line feeds the whole system.</b> Schools, licensing boards, staffing firms and practice-management companies decide who is available to care for patients, and where.</p>
 <p><b>The mouth, the eyes and the mind are islands.</b> Dental and vision are insured separately, and behavioral health is often carved out too. Patients take a ferry to reach them.</p>
-<p class="foot">Simplified for learning; real relationships vary by plan and state. Ownership facts from KFF and Drug Channels Institute. Startup stars from Rock Health and CB Insights funding reports, 2025 to mid-2026. By Dr. Harsimrat Kaur, MSPH, BDS · <a href="https://harsimratkaur.com">harsimratkaur.com</a></p>
+<p class="foot">Simplified for learning; real relationships vary by plan and state. Ownership facts from KFF and Drug Channels Institute. Startup stars from Rock Health and CB Insights funding reports, 2025 to Q3 2026. By Dr. Harsimrat Kaur, MSPH, BDS · <a href="https://harsimratkaur.com">harsimratkaur.com</a></p>
 </div>
 </aside>
 </div>
@@ -192,7 +192,7 @@ const t=mk('text',{class:'kl',x:x+34,y:y,'dominant-baseline':'central'});t.textC
 if(k==='STAR'){window.sg=g;window.s2=t}else{keys[k]=g;g.addEventListener('click',()=>pickLine(k));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickLine(k)}})}});
 const kt=mk('text',{class:'kt',x:60,y:1072});kt.textContent='KEY TO LINES';keyg.appendChild(kt);
 let line=null,stars=false;const poster=document.getElementById('poster');
-const tog=()=>{stars=!stars;poster.classList.toggle('stars',stars);s2.style.fontWeight=stars?700:500;home();if(stars){ttl.textContent='WHERE STARTUP MONEY GOES';ttl.style.fill='#E0006F';tsub.textContent='VENTURE FUNDING 2025–H1 2026 · ROCK HEALTH, CB INSIGHTS';trule.setAttribute('stroke','#FF2E9A');trule.setAttribute('stroke-width',4)}};
+const tog=()=>{stars=!stars;poster.classList.toggle('stars',stars);s2.style.fontWeight=stars?700:500;home();if(stars){ttl.textContent='WHERE STARTUP MONEY GOES';ttl.style.fill='#E0006F';tsub.textContent='VENTURE FUNDING 2025–Q3 2026 · ROCK HEALTH, CB INSIGHTS';trule.setAttribute('stroke','#FF2E9A');trule.setAttribute('stroke-width',4)}};
 sg.addEventListener('click',tog);sg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});
 function fadeTo(lines,sts){for(const k in L){L[k].els.forEach(e=>e.classList.toggle('fade',lines&&!lines.includes(k)));keys[k].classList.toggle('fade',lines&&!lines.includes(k))}for(const k in stEls)stEls[k].classList.toggle('fade',sts&&!sts.has(k))}
 const TAG={M:'From employer premium to patient bill',G:'Rules and tax dollars, from Congress to the safety net',C:'A loop, because care is',D:'Every visit leaves a trail',R:'From clinical trial to pharmacy counter',W:'From medical school to the exam room',F:'Who pays for discovery',X:'Mouth, eyes and mind, insured separately'};
@@ -204,7 +204,7 @@ const first=t=>t.split(/(?<=\.)\s/)[0];
 function place(el){const pr=poster.getBoundingClientRect(),r=el.getBoundingClientRect();const pw=pop.offsetWidth,ph=pop.offsetHeight;const cx=r.left+r.width/2-pr.left,top=r.top-pr.top,bot=r.bottom-pr.top;
 let x=Math.min(Math.max(8,cx-pw/2),pr.width-pw-8);let y=bot+10;if(y+ph>pr.height-8)y=Math.max(8,top-ph-10);pop.style.left=x+'px';pop.style.top=y+'px'}
 function show(html,c,anchor){pop.style.setProperty('--c',c);pop.innerHTML='<button class="x" aria-label="Close">×</button>'+html;pop.querySelector('.x').onclick=e=>{e.stopPropagation();home()};pop.classList.add('on');place(anchor)}
-function home(){line=null;fadeTo(null,null);pop.classList.remove('on');setTitle(null);if(typeof stars!=='undefined'&&stars){ttl.textContent='WHERE STARTUP MONEY GOES';ttl.style.fill='#E0006F';tsub.textContent='VENTURE FUNDING 2025–H1 2026 · ROCK HEALTH, CB INSIGHTS';trule.setAttribute('stroke','#FF2E9A');trule.setAttribute('stroke-width',4)}}
+function home(){line=null;fadeTo(null,null);pop.classList.remove('on');setTitle(null);if(typeof stars!=='undefined'&&stars){ttl.textContent='WHERE STARTUP MONEY GOES';ttl.style.fill='#E0006F';tsub.textContent='VENTURE FUNDING 2025–Q3 2026 · ROCK HEALTH, CB INSIGHTS';trule.setAttribute('stroke','#FF2E9A');trule.setAttribute('stroke-width',4)}}
 function pickLine(k){if(line===k)return home();pop.classList.remove('on');line=k;fadeTo([k],new Set(L[k].stops));setTitle(k)}
 function pickStation(k){const s=S[k],ls=[...memb[k]];line=null;setTitle(null);const sts=new Set([k]);ls.forEach(l=>L[l].stops.forEach(x=>sts.add(x)));fadeTo(ls,sts);
 show(`<div class="tg">${ls.length>1?'Transfer · '+ls.map(l=>L[l].name).join(' + '):L[ls[0]].name+' line'}</div><h4>${s.n}</h4><p>${first(s.d)}</p><p class="ex">${s.ex}</p>${stars&&s.su?`<div class="su">✦ ${s.su}</div>`:''}${ls.length>1?`<div class="tr">${ls.map(l=>`<button data-l="${l}"><i style="background:${L[l].c}"></i>${L[l].name}</button>`).join('')}</div>`:''}`,L[ls[0]].c,stEls[k].querySelector('.hit'));
