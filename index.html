@@ -160,7 +160,7 @@ const ns='http://www.w3.org/2000/svg';
 const mk=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);return e};
 const P=p=>typeof p==='string'?[S[p].x,S[p].y]:p;
 const tracks=document.getElementById('tracks'),stg=document.getElementById('stations');
-for(const k in L){L[k].els=L[k].paths.map((pp,i)=>{const d=pp.map((p,j)=>{const[x,y]=P(p);return(j?'L':'M')+x+' '+y}).join(' ');const a={class:'ln',d,stroke:L[k].c};if(k==='X')Object.assign(a,{style:'stroke-width:4px;stroke-dasharray:1 7;stroke-linecap:round'});if((L[k].dash||[]).includes(i))Object.assign(a,{'stroke-dasharray':'10 9','stroke-linecap':'butt'});const e=mk('path',a);tracks.appendChild(e);return e})}
+for(const k in L){L[k].els=L[k].paths.map((pp,i)=>{const d=pp.map((p,j)=>{const[x,y]=P(p);return(j?'L':'M')+x+' '+y}).join(' ');const a={class:'ln',d,stroke:L[k].c,'data-line':k,'data-st':pp.map(p=>typeof p==='string'?1:0).join('')};if(k==='X')Object.assign(a,{style:'stroke-width:4px;stroke-dasharray:1 7;stroke-linecap:round'});if((L[k].dash||[]).includes(i))Object.assign(a,{'stroke-dasharray':'10 9','stroke-linecap':'butt'});const e=mk('path',a);tracks.appendChild(e);return e})}
 
 (()=>{const gg=mk('g',{});tracks.parentNode.insertBefore(gg,tracks);
 gg.appendChild(mk('rect',{x:-156,y:588,width:206,height:214,rx:20,fill:'#D6E6EE'}));
@@ -172,9 +172,9 @@ const ends={};for(const k in L){const cnt={};L[k].paths.flat().forEach(p=>{if(ty
 function arcs(g,cx,cy,r,cols,sw){if(cols.length===1){g.appendChild(mk('circle',{cx,cy,r,fill:'#F2EDE5',stroke:cols[0],'stroke-width':sw}));return}
 g.appendChild(mk('circle',{cx,cy,r,fill:'#F2EDE5'}));const n=cols.length;cols.forEach((c,i)=>{const a0=(-90+i*360/n)*Math.PI/180,a1=(-90+(i+1)*360/n)*Math.PI/180;g.appendChild(mk('path',{d:`M${cx+r*Math.cos(a0)} ${cy+r*Math.sin(a0)} A${r} ${r} 0 ${360/n>180?1:0} 1 ${cx+r*Math.cos(a1)} ${cy+r*Math.sin(a1)}`,fill:'none',stroke:c,'stroke-width':sw}))})}
 const stEls={};
-for(const k in S){const s=S[k],ls=[...memb[k]],cols=ls.map(l=>L[l].c),inter=ls.length>1;const g=mk('g',{class:'st',tabindex:0,role:'button','aria-label':s.n});
+for(const k in S){const s=S[k],ls=[...memb[k]],cols=ls.map(l=>L[l].c),inter=ls.length>1;const g=mk('g',{class:'st',tabindex:0,role:'button','aria-label':s.n,'data-k':k,'data-inter':inter?1:0,'data-big':s.big?1:0,'data-lines':ls.join('')});
 g.appendChild(mk('circle',{class:'hit',cx:s.x,cy:s.y,r:16,fill:'transparent'}));
-if(ends[k]){const e=ends[k],len=Math.hypot(e.dx,e.dy),nx=-e.dy/len,ny=e.dx/len;g.appendChild(mk('line',{x1:s.x-nx*11,y1:s.y-ny*11,x2:s.x+nx*11,y2:s.y+ny*11,stroke:'#1F1F1F','stroke-width':6}))}
+if(ends[k]){const e=ends[k],len=Math.hypot(e.dx,e.dy),nx=-e.dy/len,ny=e.dx/len;g.appendChild(mk('line',{class:'endbar','data-line':ls[0],x1:s.x-nx*11,y1:s.y-ny*11,x2:s.x+nx*11,y2:s.y+ny*11,stroke:'#1F1F1F','stroke-width':6}))}
 if(s.big){arcs(g,s.x,s.y,15,cols,7);g.appendChild(mk('circle',{cx:s.x,cy:s.y,r:4.5,fill:'#1F1F1F'}))}
 else if(inter){arcs(g,s.x,s.y,9.5,cols,6);g.appendChild(mk('circle',{cx:s.x,cy:s.y,r:3.2,fill:'none',stroke:'#1F1F1F','stroke-width':2}))}
 else arcs(g,s.x,s.y,6,cols,3.5);
