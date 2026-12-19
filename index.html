@@ -70,12 +70,12 @@ svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:no
 <body>
 <div class="wrap">
 <div class="poster" id="poster">
-<svg id="map" viewBox="0 0 600 1240" role="img" aria-label="Minimal transit-map poster of the US healthcare system">
+<svg id="map" viewBox="0 0 600 1262" role="img" aria-label="Minimal transit-map poster of the US healthcare system">
 <g id="mapg" transform="translate(160,44) scale(0.98)"><g id="tracks"></g><g id="stations"></g></g>
 <g id="keyg"></g><rect id="bgcatch" x="0" y="0" width="0" height="0"/>
-<line id="trule" x1="60" y1="1168" x2="540" y2="1168" stroke="#1F1F1F" stroke-width="1"/>
-<text id="ttl" class="title" x="60" y="1202">THE HEALTHCARE SYSTEM</text>
-<text id="tsub" class="sub" x="60" y="1224">UNITED STATES · SEVEN LINES, THREE ISLANDS · FORTY-FIVE STATIONS</text>
+<line id="trule" x1="60" y1="1190" x2="540" y2="1190" stroke="#1F1F1F" stroke-width="1"/>
+<text id="ttl" class="title" x="60" y="1224">THE HEALTHCARE SYSTEM</text>
+<text id="tsub" class="sub" x="60" y="1246">UNITED STATES · SEVEN LINES, THREE ISLANDS · FORTY-FIVE STATIONS</text>
 </svg>
 <div class="pop" id="pop" role="dialog" aria-live="polite"></div>
 </div>
@@ -153,6 +153,7 @@ F:{name:'Research funding',c:'#6B2C82',paths:[['FND','NIH',[200,955],'RES']],sto
 X:{name:'Ferries',c:'#5B8FB0',paths:[['FD','DEN','EYE','BH']],stops:['FD','DEN','EYE','BH'],d:'The mouth, the eyes and the mind sit on islands. Their care is usually insured separately from the rest of the body, so patients have to take a ferry to reach it.',note:{FD:'Leave the mainland',DEN:'Mouth: separate dental plans',EYE:'Eyes: separate vision plans',BH:'Mind: often carved out'}},
 R:{name:'Drugs',c:'#D9A03A',paths:[['CRO','PH','FDA','GEN','MKT','SUP','PBM','PT']],stops:['CRO','PH','FDA','GEN','MKT','SUP','PBM','PT'],d:'From trial to medicine cabinet: drugs are tested, approved, priced, distributed and dispensed.',note:{CRO:'Run the clinical trials',PH:'Develops the drug',FDA:'Approves it',GEN:'Cheap copies once patents end',MKT:'Proves it’s worth paying for',SUP:'Wholesalers distribute it',PBM:'Sets coverage and copay',PT:'Picks it up at the pharmacy'}}};
 
+const DOTS=['BRK','INS','LIC','STF','MSO','PG','DEN','EYE','LTC','PAC','PBM','RES','CRO'];
 const STARS=['EMPR','PAY','HOS','FD','BH','CG','OOP','LAB','EHR','CLM','HIE','AI','PH'];
 L.G.dash=[1];
 const ns='http://www.w3.org/2000/svg';
@@ -181,18 +182,20 @@ let tx=s.x,ty=s.y,an='start',bl='central',cls='lbl';const o=s.big?0:inter?16:end
 if(s.big){tx=s.x+21;ty=s.y-22;an='start';cls='lbl big'}else if(s.lp==='r'){tx+=o}else if(s.lp==='l'){tx-=o;an='end'}else if(s.lp==='t'){ty-=o+3;an='middle';bl='auto'}else if(s.lp==='b'){ty+=o+9;an='middle'}else if(s.lp==='br'){tx+=8;ty+=o+9}else if(s.lp==='tr'){tx+=10;ty-=o}
 const t=mk('text',{class:cls,x:tx,y:ty,'text-anchor':an,'dominant-baseline':bl});const lab=s.big?'PATIENT':(s.sl||s.n);if(lab.includes('|')){const[a1,a2]=lab.split('|');t.setAttribute('y',ty-6);t.textContent=a1;const t2=mk('text',{class:'lbl',x:tx,y:ty+8,'text-anchor':an,'dominant-baseline':bl,style:'font-size:10px;font-style:italic;opacity:.75'});t2.textContent=a2;g.appendChild(t2)}else t.textContent=lab;g.appendChild(t);
 if(STARS.includes(k)){const sx=s.so?s.x+s.so[0]:(s.lp==='l'||s.lp==='b'?s.x+14:s.x-14);const sy0=s.so?s.y+s.so[1]+13:s.y;const st=mk('g',{class:'star'});const sg2=mk('g',{class:'spin'});sg2.appendChild(mk('circle',{cx:sx,cy:sy0-13,r:14,fill:'#FF2E9A',opacity:.3}));sg2.appendChild(mk('circle',{cx:sx,cy:sy0-13,r:8.5,fill:'#FF2E9A',stroke:'#1F1F1F','stroke-width':1.3}));const sx2=mk('text',{x:sx,y:sy0-12.5,'text-anchor':'middle','dominant-baseline':'central',style:'font:700 11px sans-serif;fill:#FFFFFF'});sx2.textContent='✦';sg2.appendChild(sx2);st.appendChild(sg2);g.appendChild(st)}
+if(DOTS.includes(k)){const dx=s.lp==='l'||s.lp==='b'?s.x+13:s.x-13;const sd=mk('circle',{class:'star',cx:dx,cy:s.y-11,r:4.5,fill:'#FF2E9A',stroke:'#1F1F1F','stroke-width':1});g.appendChild(sd)}
 g.addEventListener('click',()=>pickStation(k));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickStation(k)}});
 stg.appendChild(g);stEls[k]=g}
 const keyg=document.getElementById('keyg');
-const keys={};const items=[...Object.keys(L),'STAR'];
-items.forEach((k,i)=>{const x=60+(i%3)*165,y=1094+Math.floor(i/3)*22;const g=mk('g',{class:'key',tabindex:0,role:'button','aria-label':k==='STAR'?'Show where startups build':'Ride the '+L[k].name+' line'});g.appendChild(mk('rect',{class:'hl',x:x-4,y:y-10,width:160,height:20,fill:'transparent'}));
-if(k==='STAR'){g.appendChild(mk('circle',{cx:x+12,cy:y,r:7.5,fill:'#FF2E9A',stroke:'#1F1F1F','stroke-width':1.1}));const s1=mk('text',{x:x+12,y:y+.5,'text-anchor':'middle','dominant-baseline':'central',style:'font:700 9px sans-serif;fill:#FFFFFF'});s1.textContent='✦';g.appendChild(s1)}
+const keys={};const items=[...Object.keys(L),'STAR','DOT'];
+items.forEach((k,i)=>{const x=60+(i%3)*165,y=1094+Math.floor(i/3)*22;const g=mk('g',{class:'key',tabindex:0,role:'button','aria-label':k==='STAR'||k==='DOT'?'Show where startup money goes':'Ride the '+L[k].name+' line'});g.appendChild(mk('rect',{class:'hl',x:x-4,y:y-10,width:160,height:20,fill:'transparent'}));
+if(k==='DOT'){g.appendChild(mk('circle',{cx:x+12,cy:y,r:4.5,fill:'#FF2E9A',stroke:'#1F1F1F','stroke-width':1}))}
+else if(k==='STAR'){g.appendChild(mk('circle',{cx:x+12,cy:y,r:7.5,fill:'#FF2E9A',stroke:'#1F1F1F','stroke-width':1.1}));const s1=mk('text',{x:x+12,y:y+.5,'text-anchor':'middle','dominant-baseline':'central',style:'font:700 9px sans-serif;fill:#FFFFFF'});s1.textContent='✦';g.appendChild(s1)}
 else g.appendChild(mk('line',{x1:x,y1:y,x2:x+24,y2:y,stroke:L[k].c,'stroke-width':k==='X'?3.5:6,'stroke-linecap':'round','stroke-dasharray':k==='X'?'2 6':'none'}));
-const t=mk('text',{class:'kl',x:x+34,y:y,'dominant-baseline':'central'});t.textContent=k==='STAR'?'Where startup money goes':L[k].name;g.appendChild(t);keyg.appendChild(g);
-if(k==='STAR'){window.sg=g;window.s2=t}else{keys[k]=g;g.addEventListener('click',()=>pickLine(k));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickLine(k)}})}});
+const t=mk('text',{class:'kl',x:x+34,y:y,'dominant-baseline':'central'});t.textContent=k==='STAR'?'Heavy startup funding':k==='DOT'?'Smaller startup rounds':L[k].name;g.appendChild(t);keyg.appendChild(g);
+if(k==='DOT'){g.addEventListener('click',()=>window.sg.dispatchEvent(new MouseEvent('click',{bubbles:true})))}else if(k==='STAR'){window.sg=g;window.s2=t}else{keys[k]=g;g.addEventListener('click',()=>pickLine(k));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickLine(k)}})}});
 const kt=mk('text',{class:'kt',x:60,y:1072});kt.textContent='KEY TO LINES';keyg.appendChild(kt);
 let line=null,stars=false;const poster=document.getElementById('poster');
-const tog=()=>{stars=!stars;poster.classList.toggle('stars',stars);s2.style.fontWeight=stars?700:500;home();if(stars){ttl.textContent='WHERE STARTUP MONEY GOES';ttl.style.fill='#E0006F';tsub.textContent='VENTURE FUNDING 2025–Q3 2026 · ROCK HEALTH, CB INSIGHTS';trule.setAttribute('stroke','#FF2E9A');trule.setAttribute('stroke-width',4)}};
+const tog=()=>{stars=!stars;poster.classList.toggle('stars',stars);s2.style.fontWeight=stars?700:500;home();if(stars){ttl.textContent='WHERE STARTUP MONEY GOES';ttl.style.fill='#E0006F';tsub.textContent='STARS: HEAVY FUNDING · DOTS: SMALLER ROUNDS';trule.setAttribute('stroke','#FF2E9A');trule.setAttribute('stroke-width',4)}};
 sg.addEventListener('click',tog);sg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});
 function fadeTo(lines,sts){for(const k in L){L[k].els.forEach(e=>e.classList.toggle('fade',lines&&!lines.includes(k)));keys[k].classList.toggle('fade',lines&&!lines.includes(k))}for(const k in stEls)stEls[k].classList.toggle('fade',sts&&!sts.has(k))}
 const TAG={M:'From employer premium to patient bill',G:'Rules and tax dollars, from Congress to the safety net',C:'A loop, because care is',D:'Every visit leaves a trail',R:'From clinical trial to pharmacy counter',W:'From medical school to the exam room',F:'Who pays for discovery',X:'Mouth, eyes and mind, insured separately'};
@@ -204,10 +207,10 @@ const first=t=>t.split(/(?<=\.)\s/)[0];
 function place(el){const pr=poster.getBoundingClientRect(),r=el.getBoundingClientRect();const pw=pop.offsetWidth,ph=pop.offsetHeight;const cx=r.left+r.width/2-pr.left,top=r.top-pr.top,bot=r.bottom-pr.top;
 let x=Math.min(Math.max(8,cx-pw/2),pr.width-pw-8);let y=bot+10;if(y+ph>pr.height-8)y=Math.max(8,top-ph-10);pop.style.left=x+'px';pop.style.top=y+'px'}
 function show(html,c,anchor){pop.style.setProperty('--c',c);pop.innerHTML='<button class="x" aria-label="Close">×</button>'+html;pop.querySelector('.x').onclick=e=>{e.stopPropagation();home()};pop.classList.add('on');place(anchor)}
-function home(){line=null;fadeTo(null,null);pop.classList.remove('on');setTitle(null);if(typeof stars!=='undefined'&&stars){ttl.textContent='WHERE STARTUP MONEY GOES';ttl.style.fill='#E0006F';tsub.textContent='VENTURE FUNDING 2025–Q3 2026 · ROCK HEALTH, CB INSIGHTS';trule.setAttribute('stroke','#FF2E9A');trule.setAttribute('stroke-width',4)}}
+function home(){line=null;fadeTo(null,null);pop.classList.remove('on');setTitle(null);if(typeof stars!=='undefined'&&stars){ttl.textContent='WHERE STARTUP MONEY GOES';ttl.style.fill='#E0006F';tsub.textContent='STARS: HEAVY FUNDING · DOTS: SMALLER ROUNDS';trule.setAttribute('stroke','#FF2E9A');trule.setAttribute('stroke-width',4)}}
 function pickLine(k){if(line===k)return home();pop.classList.remove('on');line=k;fadeTo([k],new Set(L[k].stops));setTitle(k)}
 function pickStation(k){const s=S[k],ls=[...memb[k]];line=null;setTitle(null);const sts=new Set([k]);ls.forEach(l=>L[l].stops.forEach(x=>sts.add(x)));fadeTo(ls,sts);
-show(`<div class="tg">${ls.length>1?'Transfer · '+ls.map(l=>L[l].name).join(' + '):L[ls[0]].name+' line'}</div><h4>${s.n}</h4><p>${first(s.d)}</p><p class="ex">${s.ex}</p>${stars&&s.su?`<div class="su">✦ ${s.su}</div>`:''}${ls.length>1?`<div class="tr">${ls.map(l=>`<button data-l="${l}"><i style="background:${L[l].c}"></i>${L[l].name}</button>`).join('')}</div>`:''}`,L[ls[0]].c,stEls[k].querySelector('.hit'));
+show(`<div class="tg">${ls.length>1?'Transfer · '+ls.map(l=>L[l].name).join(' + '):L[ls[0]].name+' line'}</div><h4>${s.n}</h4><p>${first(s.d)}</p><p class="ex">${s.ex}</p>${stars&&s.su?`<div class="su">✦ ${s.su}</div>`:''}${stars&&!s.su&&DOTS.includes(k)?`<div class="su">• ${k==='STF'?'Startups are active here with smaller rounds, like Vitalize’s $31M Series A for health system workforce management.':'Startups are active here, with smaller rounds than the top deals.'}</div>`:''}${ls.length>1?`<div class="tr">${ls.map(l=>`<button data-l="${l}"><i style="background:${L[l].c}"></i>${L[l].name}</button>`).join('')}</div>`:''}`,L[ls[0]].c,stEls[k].querySelector('.hit'));
 pop.querySelectorAll('.tr button').forEach(b=>b.onclick=e=>{e.stopPropagation();pickLine(b.dataset.l)})}
 svg.addEventListener('click',e=>{if(!e.target.closest('.st,.key'))home()});
 window.addEventListener('resize',()=>{if(pop.classList.contains('on'))home()});
